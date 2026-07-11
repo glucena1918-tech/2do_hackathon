@@ -15,8 +15,18 @@
         @viteReactRefresh
         @vite(['resources/js/app.tsx', "resources/js/Pages/{$page['component']}.tsx"])
         @inertiaHead
+        <link rel="manifest" href="/manifest.json">
+        <meta name="theme-color" content="#0ea5e9">
     </head>
     <body class="font-sans antialiased">
         @inertia
+        
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js');
+                });
+            }
+        </script>
     </body>
 </html>
