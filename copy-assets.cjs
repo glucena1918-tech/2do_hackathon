@@ -10,7 +10,7 @@ if (!fs.existsSync(destDir)) {
 }
 
 // Files to copy
-const filesToCopy = ['favicon.ico', 'sw.js', 'manifest.json'];
+const filesToCopy = ['favicon.ico', 'sw.js', 'site.webmanifest'];
 
 filesToCopy.forEach(file => {
     const srcPath = path.join(srcDir, file);

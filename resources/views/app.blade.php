@@ -15,7 +15,7 @@
         @viteReactRefresh
         @vite(['resources/js/app.tsx', "resources/js/Pages/{$page['component']}.tsx"])
         @inertiaHead
-        <link rel="manifest" href="/manifest.json">
+        <link rel="manifest" href="/build/site.webmanifest">
         <meta name="theme-color" content="#0ea5e9">
     </head>
     <body class="font-sans antialiased">
