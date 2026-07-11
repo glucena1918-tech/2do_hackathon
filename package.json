@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "tsc && vite build && node copy-assets.js",
+        "build": "tsc && vite build && node copy-assets.cjs",
         "dev": "vite"
     },
     "devDependencies": {
