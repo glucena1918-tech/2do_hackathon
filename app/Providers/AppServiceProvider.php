@@ -28,6 +28,13 @@ class AppServiceProvider extends ServiceProvider
             if (isset($_SERVER['HTTP_HOST'])) {
                 config(['app.url' => 'https://' . $_SERVER['HTTP_HOST']]);
             }
+            
+            // Fix Vercel read-only filesystem limitations
+            config([
+                'logging.default' => 'stderr',
+                'cache.default' => 'array',
+                'app.debug' => true, // Temporarily enable to see detailed errors in the browser
+            ]);
         }
     }
 }
