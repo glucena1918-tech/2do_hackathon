@@ -25,6 +25,9 @@ class AppServiceProvider extends ServiceProvider
 
         if (config('app.env') === 'production' || env('APP_ENV') === 'production') {
             URL::forceScheme('https');
+            if (isset($_SERVER['HTTP_HOST'])) {
+                config(['app.url' => 'https://' . $_SERVER['HTTP_HOST']]);
+            }
         }
     }
 }
