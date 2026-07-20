@@ -1,19 +1,12 @@
 import React from 'react';
 import { Link, usePage, router } from '@inertiajs/react';
-import { LayoutDashboard, FileText, ArrowLeft, LogOut, Heart } from 'lucide-react';
+import { LayoutDashboard, FileText, ArrowLeft, LogOut, Heart, Users } from 'lucide-react';
 
 interface User {
     id: number;
     first_name: string;
     nickname?: string;
     avatar?: string;
-}
-
-interface PageProps {
-    auth: {
-        user: User;
-    };
-    [key: string]: any;
 }
 
 export default function CaregiverLayout({ children }: { children: React.ReactNode }) {
@@ -26,29 +19,29 @@ export default function CaregiverLayout({ children }: { children: React.ReactNod
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-indigo-150">
+        <div className="min-h-screen bg-slate-100/70 text-slate-800 flex flex-col font-sans selection:bg-indigo-100">
             {/* Header */}
-            <header className="sticky top-0 z-40 bg-white border-b border-slate-200/80 shadow-sm px-6 py-4 flex justify-between items-center max-w-4xl mx-auto w-full">
+            <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs px-6 py-3.5 flex justify-between items-center max-w-5xl mx-auto w-full">
                 <div className="flex items-center gap-3">
-                    <span className="w-9 h-9 rounded-2xl bg-indigo-600 flex items-center justify-center text-white text-base shadow-md shadow-indigo-200 font-bold">
-                        👥
-                    </span>
+                    <div className="w-10 h-10 rounded-2xl bg-gradient-indigo flex items-center justify-center text-white shadow-md shadow-indigo-200">
+                        <Users size={20} />
+                    </div>
                     <div>
-                        <span className="font-extrabold text-slate-800 tracking-tight text-base block leading-none">
-                            Recuerdo Activo
+                        <span className="font-black text-slate-900 tracking-tight text-base block leading-none">
+                            Recuerdo <span className="text-indigo-600">Activo</span>
                         </span>
-                        <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider mt-1 block">
+                        <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mt-1 block">
                             Portal del Cuidador
                         </span>
                     </div>
                 </div>
 
-                {/* Profile managed display */}
+                {/* Patient Badge */}
                 {user && (
-                    <div className="bg-sky-50 border border-sky-100 px-3.5 py-1.5 rounded-full flex items-center gap-2">
-                        <Heart size={14} className="fill-sky-500 text-sky-500" />
-                        <span className="text-xs font-bold text-sky-700">
-                            Paciente: <strong className="font-extrabold">{user.nickname || user.first_name}</strong>
+                    <div className="bg-sky-50 border border-sky-100/80 px-4 py-1.5 rounded-full flex items-center gap-2 shadow-xs">
+                        <Heart size={14} className="fill-sky-500 text-sky-500 animate-pulse-gentle" />
+                        <span className="text-xs font-bold text-sky-800">
+                            Paciente: <strong className="font-extrabold text-sky-900">{user.nickname || user.first_name}</strong>
                         </span>
                     </div>
                 )}
@@ -57,7 +50,7 @@ export default function CaregiverLayout({ children }: { children: React.ReactNod
                 <form onSubmit={handleLogout} className="inline">
                     <button 
                         type="submit"
-                        className="py-2 px-3 text-sm font-bold text-slate-500 hover:text-rose-500 rounded-xl hover:bg-rose-50 transition-all flex items-center gap-1.5"
+                        className="py-2 px-3.5 text-xs font-bold text-slate-500 hover:text-coral-600 rounded-xl hover:bg-coral-50 transition-all flex items-center gap-1.5 border border-transparent hover:border-coral-100"
                     >
                         <LogOut size={16} />
                         Salir
@@ -66,47 +59,44 @@ export default function CaregiverLayout({ children }: { children: React.ReactNod
             </header>
 
             {/* Main Content Area */}
-            <main className="flex-1 w-full max-w-4xl mx-auto bg-white border-x border-slate-200/50 flex flex-col md:flex-row min-h-[calc(100vh-73px)] pb-16">
+            <main className="flex-1 w-full max-w-5xl mx-auto bg-white shadow-soft-xl border-x border-slate-200/50 flex flex-col md:flex-row min-h-[calc(100vh-73px)] pb-16">
                 
-                {/* Desktop Sidebar Navigation / Mobile Sticky Top Header */}
-                <nav className="w-full md:w-64 border-b md:border-b-0 md:border-r border-slate-100 p-5 flex flex-row md:flex-col gap-2 shrink-0 overflow-x-auto">
-                    {/* Dashboard */}
+                {/* Sidebar Navigation */}
+                <nav className="w-full md:w-60 border-b md:border-b-0 md:border-r border-slate-100 p-4 flex flex-row md:flex-col gap-2 shrink-0 overflow-x-auto bg-slate-50/50">
                     <Link 
                         href={route('caregiver.dashboard')} 
-                        className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all flex-1 md:flex-initial justify-center md:justify-start ${
+                        className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 flex-1 md:flex-initial justify-center md:justify-start ${
                             route().current('caregiver.dashboard') 
-                                ? 'bg-indigo-50 text-indigo-700' 
-                                : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700'
+                                ? 'bg-gradient-indigo text-white shadow-md shadow-indigo-100' 
+                                : 'text-slate-500 hover:bg-white hover:text-slate-800 border border-transparent hover:border-slate-200/60'
                         }`}
                     >
                         <LayoutDashboard size={18} />
                         Resumen General
                     </Link>
 
-                    {/* Reports */}
                     <Link 
                         href={route('caregiver.reports')} 
-                        className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all flex-1 md:flex-initial justify-center md:justify-start ${
+                        className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-bold transition-all duration-200 flex-1 md:flex-initial justify-center md:justify-start ${
                             route().current('caregiver.reports') 
-                                ? 'bg-indigo-50 text-indigo-700' 
-                                : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700'
+                                ? 'bg-gradient-indigo text-white shadow-md shadow-indigo-100' 
+                                : 'text-slate-500 hover:bg-white hover:text-slate-800 border border-transparent hover:border-slate-200/60'
                         }`}
                     >
                         <FileText size={18} />
                         Reportes PDF
                     </Link>
 
-                    {/* Access Elder App (Simulate/Enter) */}
                     <Link 
                         href={route('home') + '?simulate_elder=1'} 
-                        className="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all text-emerald-600 hover:bg-emerald-50/50 justify-center md:justify-start flex-1 md:flex-initial"
+                        className="flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-bold transition-all text-emerald-700 bg-emerald-50 hover:bg-emerald-100/80 justify-center md:justify-start flex-1 md:flex-initial border border-emerald-100 mt-auto"
                     >
                         <ArrowLeft size={18} />
                         Ir a la App Mayor
                     </Link>
                 </nav>
 
-                {/* Dashboard content */}
+                {/* Page Content */}
                 <div className="flex-1 p-6 md:p-8 overflow-y-auto">
                     {children}
                 </div>

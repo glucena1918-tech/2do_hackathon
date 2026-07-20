@@ -1,6 +1,6 @@
 import React from 'react';
 import { Head, useForm, Link } from '@inertiajs/react';
-import { Volume2, VolumeX, Play } from 'lucide-react';
+import { Volume2, VolumeX, Play, ArrowLeft } from 'lucide-react';
 
 export default function Audio({ voiceEnabled, speechSpeed }: { voiceEnabled: boolean, speechSpeed: string }) {
     const { data, setData, post, processing } = useForm({
@@ -54,56 +54,62 @@ export default function Audio({ voiceEnabled, speechSpeed }: { voiceEnabled: boo
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800 selection:bg-sky-200">
+        <div className="min-h-screen bg-gradient-landing flex flex-col font-sans text-slate-800 relative overflow-hidden">
             <Head title="Audio" />
 
-            <div className="flex-1 max-w-md w-full mx-auto bg-white shadow-xl shadow-slate-100 flex flex-col px-5 py-8 justify-between">
-                
+            <div className="blob-1 -top-32 -left-32 opacity-40" />
+
+            <div className="flex-1 app-shell flex flex-col relative z-10">
                 {/* Header Indicator */}
-                <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-slate-400">Paso 2 de 2</span>
-                    <Volume2 className="text-sky-500" size={24} />
+                <div className="glass-card px-4 py-3 flex items-center justify-between sticky top-0 z-20 border-b border-white/30">
+                    <span className="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">
+                        Paso 2 de 2
+                    </span>
+                    <Volume2 className="text-brand-500" size={20} />
                 </div>
 
                 {/* Form Content */}
-                <form onSubmit={submit} className="flex-1 flex flex-col justify-center my-6 gap-6">
-                    <div className="text-center">
-                        <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
+                <form onSubmit={submit} className="flex-1 flex flex-col px-6 py-6 gap-5 justify-center">
+                    <div className="text-center animate-fade-in-up">
+                        <div className="w-16 h-16 rounded-2xl bg-gradient-hero mx-auto flex items-center justify-center shadow-glow-brand mb-3">
+                            <Volume2 size={28} className="text-white" />
+                        </div>
+                        <h1 className="text-3xl font-black text-slate-900 tracking-tight">
                             Voz de Lectura
                         </h1>
-                        <p className="text-slate-500 mt-1 font-medium">
+                        <p className="text-slate-500 mt-1 font-medium text-sm leading-relaxed max-w-[280px] mx-auto">
                             La aplicación puede leer las instrucciones en voz alta para ti.
                         </p>
                     </div>
 
                     {/* Enable / Disable Voice */}
-                    <div className="flex flex-col gap-3">
-                        <label className="text-lg font-bold text-slate-700">
+                    <div className="flex flex-col gap-2 animate-fade-in-up-delay">
+                        <span className="text-sm font-bold text-slate-700">
                             1. Voz de lectura:
-                        </label>
+                        </span>
                         <div className="grid grid-cols-2 gap-3">
                             <button
                                 type="button"
                                 onClick={() => handleVoiceToggle(true)}
-                                className={`py-4 px-4 rounded-2xl border-2 font-bold flex items-center justify-center gap-2 transition-all ${
+                                className={`py-4 px-4 rounded-2xl border-2 font-bold flex items-center justify-center gap-2 transition-all duration-200 ${
                                     data.voice_enabled
-                                        ? 'border-sky-500 bg-sky-50 text-sky-600 shadow-sm'
-                                        : 'border-slate-200 bg-white text-slate-600'
+                                        ? 'border-brand-500 bg-brand-50 text-brand-700 shadow-glow-brand'
+                                        : 'border-slate-200 bg-white text-slate-500'
                                 }`}
                             >
-                                <Volume2 size={20} />
+                                <Volume2 size={18} />
                                 Activa
                             </button>
                             <button
                                 type="button"
                                 onClick={() => handleVoiceToggle(false)}
-                                className={`py-4 px-4 rounded-2xl border-2 font-bold flex items-center justify-center gap-2 transition-all ${
+                                className={`py-4 px-4 rounded-2xl border-2 font-bold flex items-center justify-center gap-2 transition-all duration-200 ${
                                     !data.voice_enabled
                                         ? 'border-slate-400 bg-slate-100 text-slate-600 shadow-sm'
                                         : 'border-slate-200 bg-white text-slate-400'
                                 }`}
                             >
-                                <VolumeX size={20} />
+                                <VolumeX size={18} />
                                 Desactivada
                             </button>
                         </div>
@@ -111,17 +117,17 @@ export default function Audio({ voiceEnabled, speechSpeed }: { voiceEnabled: boo
 
                     {/* Voice Speed */}
                     {data.voice_enabled && (
-                        <div className="flex flex-col gap-3 transition-all duration-200">
-                            <label className="text-lg font-bold text-slate-700">
+                        <div className="flex flex-col gap-2 animate-fade-in-up-delay-2">
+                            <span className="text-sm font-bold text-slate-700">
                                 2. Velocidad de la voz:
-                            </label>
+                            </span>
                             <div className="grid grid-cols-2 gap-3">
                                 <button
                                     type="button"
                                     onClick={() => handleSpeedToggle('slow')}
-                                    className={`py-4 px-4 rounded-2xl border-2 font-bold flex items-center justify-center transition-all ${
+                                    className={`py-4 px-4 rounded-2xl border-2 font-bold flex items-center justify-center transition-all duration-200 ${
                                         data.speech_speed === 'slow'
-                                            ? 'border-sky-500 bg-sky-50 text-sky-600 shadow-sm'
+                                            ? 'border-brand-500 bg-brand-50 text-brand-700 shadow-glow-brand'
                                             : 'border-slate-200 bg-white text-slate-500'
                                     }`}
                                 >
@@ -130,13 +136,13 @@ export default function Audio({ voiceEnabled, speechSpeed }: { voiceEnabled: boo
                                 <button
                                     type="button"
                                     onClick={() => handleSpeedToggle('medium')}
-                                    className={`py-4 px-4 rounded-2xl border-2 font-bold flex items-center justify-center transition-all ${
+                                    className={`py-4 px-4 rounded-2xl border-2 font-bold flex items-center justify-center transition-all duration-200 ${
                                         data.speech_speed === 'medium'
-                                            ? 'border-sky-500 bg-sky-50 text-sky-600 shadow-sm'
+                                            ? 'border-brand-500 bg-brand-50 text-brand-700 shadow-glow-brand'
                                             : 'border-slate-200 bg-white text-slate-500'
                                     }`}
                                 >
-                                    Normal (Recomendada)
+                                    Normal
                                 </button>
                             </div>
                         </div>
@@ -147,34 +153,34 @@ export default function Audio({ voiceEnabled, speechSpeed }: { voiceEnabled: boo
                         <button
                             type="button"
                             onClick={testVoice}
-                            className="w-full py-4 px-6 bg-slate-100 active:bg-slate-200 text-slate-700 border border-slate-200 rounded-2xl text-base font-bold flex items-center justify-center gap-2 transition-all"
+                            className="w-full py-4 px-6 glass-card border-2 border-brand-200 text-brand-700 rounded-2xl text-base font-bold flex items-center justify-center gap-2 hover:bg-brand-50 transition-all duration-200 active:scale-[0.98] animate-fade-in-up-delay-2"
                         >
-                            <Play size={18} className="fill-slate-700 text-slate-700" />
+                            <Play size={18} className="fill-brand-600 text-brand-600" />
                             Probar Voz de Apoyo
                         </button>
                     )}
 
-                    {/* Navigation Buttons (Atrás / Continuar) */}
-                    <div className="flex gap-4 mt-4">
+                    {/* Navigation Buttons */}
+                    <div className="flex gap-3 mt-3 animate-fade-in-up-delay-3">
                         <Link 
                             href={route('setup.accessibility')} 
-                            className="w-1/3 py-5 px-6 border-2 border-slate-200 text-slate-600 hover:bg-slate-50 text-xl font-bold rounded-3xl flex items-center justify-center active:scale-95 transition-all text-center"
+                            className="w-1/3 py-4 px-4 border-2 border-slate-200 text-slate-600 hover:bg-slate-50 text-lg font-bold rounded-2xl flex items-center justify-center active:scale-95 transition-all text-center"
                         >
                             Atrás
                         </Link>
                         <button
                             type="submit"
                             disabled={processing}
-                            className="flex-1 py-5 px-6 bg-sky-500 hover:bg-sky-600 disabled:bg-slate-200 disabled:text-slate-400 text-white rounded-3xl text-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-100 transition-all duration-200 active:scale-[0.98]"
+                            className="flex-1 btn-primary text-lg py-4"
                         >
                             Continuar
                         </button>
                     </div>
                 </form>
 
-                <div className="text-center">
-                    <p className="text-xs text-slate-400">
-                        Puedes activar o desactivar la voz usando el icono de bocina en la barra superior en cualquier momento.
+                <div className="text-center px-6 pb-6">
+                    <p className="text-xs text-slate-400 font-medium">
+                        Puedes modificar el audio usando el icono de bocina en la barra superior en cualquier momento.
                     </p>
                 </div>
             </div>

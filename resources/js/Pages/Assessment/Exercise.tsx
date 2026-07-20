@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Head, router } from '@inertiajs/react';
+import { Head, router, Link } from '@inertiajs/react';
 import ExerciseContainer from '../../Components/ExerciseContainer';
+import { ArrowLeft } from 'lucide-react';
 
 // Import Exercise Components
 import MemorySequence from '../../Exercises/MemorySequence';
@@ -41,12 +42,11 @@ export default function Exercise({ exercises }: { exercises: ExerciseData[] }) {
         ];
         
         setResults(newResults);
-        setHelpText(null); // Reset help
+        setHelpText(null);
 
         if (currentIdx + 1 < exercises.length) {
             setCurrentIdx(currentIdx + 1);
         } else {
-            // Finished all 6! Post to submit results
             router.post(route('assessment.submit'), {
                 results: newResults
             });
@@ -54,10 +54,9 @@ export default function Exercise({ exercises }: { exercises: ExerciseData[] }) {
     };
 
     const handleHelpClick = () => {
-        setHelpText(`Lee las instrucciones con atención. No te preocupes por equivocarte, puedes tomarte todo el tiempo que necesites.`);
+        setHelpText(`Lee las instrucciones con atención. No te preocupes por equivocarte, tómate todo el tiempo que necesites. Puedes usar el botón de 'Pausar tiempo' si lo requieres.`);
     };
 
-    // Render the active exercise component dynamically
     const renderActiveExercise = () => {
         if (!currentExercise) return null;
 
@@ -94,17 +93,19 @@ export default function Exercise({ exercises }: { exercises: ExerciseData[] }) {
 
     if (!currentExercise) {
         return (
-            <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6 text-slate-500 font-bold">
+            <div className="min-h-screen bg-gradient-landing flex items-center justify-center p-6 text-slate-500 font-bold">
                 Cargando juegos...
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800 selection:bg-sky-200">
-            <Head title="Juego" />
+        <div className="min-h-screen bg-gradient-landing flex flex-col font-sans text-slate-800 relative overflow-hidden">
+            <Head title="Evaluación Cognitiva" />
 
-            <div className="flex-1 max-w-md w-full mx-auto bg-white shadow-xl shadow-slate-100 flex flex-col px-5 py-6 justify-between min-h-screen">
+            <div className="blob-1 -top-32 -left-32 opacity-30" />
+
+            <div className="flex-1 app-shell flex flex-col px-5 py-5 justify-between min-h-screen relative z-10">
                 <ExerciseContainer
                     title={currentExercise.title}
                     categoryName={currentExercise.category_name}
@@ -116,9 +117,9 @@ export default function Exercise({ exercises }: { exercises: ExerciseData[] }) {
                     {renderActiveExercise()}
                 </ExerciseContainer>
 
-                {/* Help drawer/text */}
+                {/* Help text */}
                 {helpText && (
-                    <div className="mt-4 p-4 bg-sky-50 border border-sky-100 rounded-2xl text-sky-700 text-sm font-semibold transition-all">
+                    <div className="mt-4 p-4 glass-card border border-brand-200 rounded-2xl text-brand-800 text-sm font-semibold transition-all shadow-sm">
                         💡 {helpText}
                     </div>
                 )}

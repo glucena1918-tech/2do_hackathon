@@ -2,7 +2,7 @@ import React from 'react';
 import { Head } from '@inertiajs/react';
 import ElderLayout from '../../Layouts/ElderLayout';
 import AchievementBadge from '../../Components/AchievementBadge';
-import { Award } from 'lucide-react';
+import { Award, Trophy, Sparkles } from 'lucide-react';
 
 interface Achievement {
     id: number;
@@ -21,33 +21,41 @@ export default function Index({ achievements }: { achievements: Achievement[] })
         <ElderLayout speakOnLoad={speakOnLoad}>
             <Head title="Tus Medallas" />
 
-            <div className="flex flex-col gap-6 w-full">
-                <div className="text-center">
-                    <h1 className="text-3xl font-black text-slate-800 tracking-tight">
-                        Tus Medallas
+            <div className="flex flex-col gap-5 w-full py-2">
+                <div className="text-center animate-fade-in-up">
+                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+                        Tus <span className="text-gradient-warm">Medallas</span>
                     </h1>
-                    <p className="text-slate-500 mt-1 font-medium text-sm">
+                    <p className="text-slate-500 mt-1 font-medium text-sm leading-relaxed">
                         Desbloquea logros divertidos al ejercitar tu cerebro cada día.
                     </p>
                 </div>
 
                 {/* Counter Card */}
-                <div className="bg-gradient-to-tr from-amber-400 to-amber-500 rounded-3xl p-5 text-white flex items-center justify-between shadow-lg shadow-amber-100">
-                    <div className="flex flex-col gap-0.5">
-                        <span className="text-xs font-bold uppercase opacity-85 tracking-wider">
-                            Medallas ganadas:
+                <div className="relative overflow-hidden bg-gradient-amber rounded-3xl p-5 text-white flex items-center justify-between shadow-soft-xl animate-fade-in-up-delay">
+                    <div className="flex flex-col gap-0.5 relative z-10">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-amber-100">
+                            Medallas ganadas
                         </span>
                         <span className="text-3xl font-black tracking-tight mt-0.5">
-                            {unlockedCount} de {achievements.length}
+                            {unlockedCount} <span className="text-xl font-bold opacity-80">de {achievements.length}</span>
+                        </span>
+                        <span className="text-xs text-amber-100 font-medium mt-0.5">
+                            {Math.round((unlockedCount / (achievements.length || 1)) * 100)}% completado
                         </span>
                     </div>
-                    <div className="p-3 bg-white/20 rounded-2xl shadow-inner">
-                        <Award size={32} className="fill-amber-300 text-amber-200" />
+                    <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center shadow-inner relative z-10 animate-bounce-in">
+                        <Trophy size={28} className="text-white" />
                     </div>
+                    {/* Decorative blobs */}
+                    <div className="absolute -bottom-6 -right-6 w-28 h-28 rounded-full bg-white/10" />
                 </div>
 
                 {/* Achievements List */}
-                <div className="flex flex-col gap-3.5 mt-2">
+                <div className="flex flex-col gap-3 mt-1 animate-fade-in-up-delay-2">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">
+                        Todos tus logros
+                    </span>
                     {achievements.map((achievement) => (
                         <AchievementBadge
                             key={achievement.id}
@@ -60,10 +68,13 @@ export default function Index({ achievements }: { achievements: Achievement[] })
                 </div>
 
                 {/* Motivation footer */}
-                <div className="text-center mt-4">
-                    <p className="text-xs text-slate-400 font-medium">
-                        Completa tus entrenamientos diarios sin faltar para ganar nuevas medallas y rachas de constancia.
-                    </p>
+                <div className="text-center mt-3 animate-fade-in-up-delay-3">
+                    <div className="glass-card rounded-2xl p-4 flex items-center gap-3">
+                        <Sparkles size={20} className="text-warm-500 shrink-0" />
+                        <p className="text-xs text-slate-500 font-medium leading-relaxed text-left">
+                            Completa tus entrenamientos diarios sin faltar para ganar nuevas medallas y rachas de constancia.
+                        </p>
+                    </div>
                 </div>
             </div>
         </ElderLayout>

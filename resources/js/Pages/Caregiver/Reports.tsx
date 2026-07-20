@@ -1,21 +1,13 @@
 import React from 'react';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import CaregiverLayout from '../../Layouts/CaregiverLayout';
-import { FileText, Download, CheckCircle, Plus, Loader2 } from 'lucide-react';
+import { FileText, Download, CheckCircle, Plus, Loader2, Sparkles } from 'lucide-react';
 
 interface Report {
     id: number;
     filename: string;
     storage_path: string;
     generated_at: string;
-}
-
-interface PageProps {
-    reports: Report[];
-    flash?: {
-        status?: string;
-    };
-    errors?: Record<string, string>;
 }
 
 export default function Reports({ reports }: { reports: Report[] }) {
@@ -44,12 +36,12 @@ export default function Reports({ reports }: { reports: Report[] }) {
 
             <div className="flex flex-col gap-6 w-full">
                 {/* Header */}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 animate-fade-in-up">
                     <div>
-                        <h1 className="text-2xl font-bold text-slate-800">
-                            Reportes de Desempeño
+                        <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+                            Reportes de <span className="text-indigo-600">Desempeño</span>
                         </h1>
-                        <p className="text-slate-500 text-sm mt-0.5 font-medium">
+                        <p className="text-slate-500 text-sm mt-0.5 font-medium leading-relaxed">
                             Genera y descarga reportes detallados en formato PDF.
                         </p>
                     </div>
@@ -58,66 +50,66 @@ export default function Reports({ reports }: { reports: Report[] }) {
                         <button
                             type="submit"
                             disabled={processing}
-                            className="py-3 px-5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 text-white rounded-xl text-sm font-bold flex items-center gap-2 shadow-md shadow-indigo-100/50 hover:shadow-lg active:scale-[0.98] transition-all"
+                            className="py-3 px-5 bg-gradient-indigo text-white rounded-2xl text-sm font-bold flex items-center gap-2 shadow-lg shadow-indigo-200/50 hover:shadow-xl active:scale-[0.98] transition-all disabled:opacity-50"
                         >
                             {processing ? (
                                 <Loader2 size={16} className="animate-spin" />
                             ) : (
                                 <Plus size={16} />
                             )}
-                            Generar Reporte PDF
+                            {processing ? 'Generando PDF...' : 'Generar Reporte PDF'}
                         </button>
                     </form>
                 </div>
 
                 {/* Flash Messages */}
                 {flash?.status && (
-                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm flex items-start gap-3 shadow-inner">
-                        <CheckCircle size={18} className="text-emerald-500 shrink-0 mt-0.5" />
-                        <span>{flash.status}</span>
+                    <div className="p-4 rounded-2xl bg-sage-50 border border-sage-200 text-sage-800 text-sm flex items-start gap-3 shadow-xs animate-bounce-in">
+                        <CheckCircle size={18} className="text-sage-500 shrink-0 mt-0.5" />
+                        <span className="font-semibold">{flash.status}</span>
                     </div>
                 )}
 
                 {/* Report Info Intro Card */}
-                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 shadow-inner flex gap-4 items-start">
-                    <div className="p-3 bg-white border border-slate-150 rounded-xl text-indigo-500 shrink-0">
-                        <FileText size={24} />
+                <div className="glass-card rounded-3xl p-5 border border-indigo-100/80 shadow-xs flex gap-4 items-start animate-fade-in-up-delay">
+                    <div className="p-3 bg-gradient-indigo text-white rounded-2xl shadow-sm shrink-0">
+                        <FileText size={22} />
                     </div>
                     <div className="flex-1 flex flex-col gap-1 min-w-0">
-                        <h3 className="text-sm font-bold text-slate-700">
+                        <h3 className="text-sm font-bold text-slate-800">
                             ¿Qué incluye este reporte?
                         </h3>
-                        <p className="text-slate-600 text-xs leading-normal font-medium">
+                        <p className="text-slate-500 text-xs leading-relaxed font-medium">
                             El reporte PDF consolida el historial de entrenamientos, la racha de constancia, la puntuación media y el desglose de fortalezas por cada área cognitiva. Es ideal para compartir con terapeutas, médicos o conservar como registro personal.
                         </p>
                     </div>
                 </div>
 
                 {/* Reports List */}
-                <div className="flex flex-col gap-3">
-                    <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider pl-1">
+                <div className="flex flex-col gap-3 animate-fade-in-up-delay-2">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">
                         Reportes Generados
-                    </h2>
+                    </span>
 
                     {reports.length === 0 ? (
-                        <div className="border border-slate-200/60 rounded-2xl p-8 text-center text-slate-400 font-medium text-sm bg-slate-50/20">
+                        <div className="glass-card rounded-3xl p-8 text-center text-slate-400 font-medium text-sm border border-slate-200/60">
                             No se registran reportes guardados en la nube. ¡Haz clic en "Generar Reporte PDF" arriba para crear el primero!
                         </div>
                     ) : (
                         reports.map((report) => (
                             <div 
                                 key={report.id} 
-                                className="p-5 rounded-2xl border border-slate-200/60 bg-white hover:bg-slate-50/20 transition-all flex items-center justify-between gap-4"
+                                className="glass-card p-5 rounded-3xl border border-slate-200/60 hover:border-indigo-200 transition-all flex items-center justify-between gap-4 shadow-xs hover:shadow-md"
                             >
                                 <div className="flex items-center gap-4 min-w-0">
-                                    <div className="p-2.5 bg-rose-50 text-rose-500 rounded-xl">
+                                    <div className="p-3 bg-coral-50 text-coral-500 rounded-2xl border border-coral-100 shrink-0">
                                         <FileText size={20} />
                                     </div>
                                     <div className="flex flex-col gap-0.5 min-w-0">
-                                        <span className="text-sm font-bold text-slate-700 truncate">
+                                        <span className="text-sm font-bold text-slate-800 truncate">
                                             {report.filename}
                                         </span>
-                                        <span className="text-xs font-semibold text-slate-400">
+                                        <span className="text-xs font-medium text-slate-400">
                                             Generado el {formatDate(report.generated_at)}
                                         </span>
                                     </div>
@@ -127,7 +119,7 @@ export default function Reports({ reports }: { reports: Report[] }) {
                                     href={report.storage_path}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg border border-slate-200 flex items-center gap-1.5 transition-all active:scale-95 shrink-0"
+                                    className="py-2.5 px-4 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200 flex items-center gap-1.5 transition-all active:scale-95 shrink-0"
                                 >
                                     <Download size={14} />
                                     Descargar PDF

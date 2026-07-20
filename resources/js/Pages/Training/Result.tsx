@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Head, Link } from '@inertiajs/react';
 import ElderLayout from '../../Layouts/ElderLayout';
 import LargeButton from '../../Components/LargeButton';
 import AchievementBadge from '../../Components/AchievementBadge';
-import { Star, Award } from 'lucide-react';
+import { Star, Award, CheckCircle, Trophy, Sparkles, Clock } from 'lucide-react';
 
 interface Exercise {
     id: number;
@@ -64,51 +64,57 @@ export default function Result({ session, achievements }: { session: SessionData
             <Head title="Resultados del Día" />
 
             <div className="w-full flex-1 flex flex-col justify-between py-2">
-                <div className="text-center">
-                    <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center mx-auto shadow-sm text-3xl mb-3">
-                        🎉
+                {/* Header with celebration badge */}
+                <div className="text-center animate-fade-in-up">
+                    <div className="w-18 h-18 w-[72px] h-[72px] rounded-3xl bg-gradient-sage mx-auto flex items-center justify-center shadow-glow-sage mb-3 animate-bounce-in">
+                        <Trophy size={36} className="text-white" />
                     </div>
-                    <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight leading-tight">
+                    <h1 className="text-3xl font-black text-slate-900 tracking-tight leading-tight">
                         ¡Entrenamiento Listo!
                     </h1>
-                    <p className="text-slate-500 mt-1.5 font-medium text-sm">
+                    <p className="text-slate-500 mt-1 font-medium text-sm">
                         Completaste tu rutina de hoy. ¡Sigue así!
                     </p>
                 </div>
 
-                {/* Score panel */}
-                <div className="bg-gradient-to-tr from-sky-400 to-sky-500 rounded-3xl p-6 text-white text-center shadow-lg shadow-sky-100 my-5">
-                    <span className="text-xs font-bold uppercase tracking-wider opacity-85 block">
-                        Puntuación de hoy:
+                {/* Score Panel */}
+                <div className="relative overflow-hidden bg-gradient-hero rounded-3xl p-6 text-white text-center shadow-soft-xl my-5 animate-fade-in-up-delay">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-white/80 block">
+                        Puntuación de hoy
                     </span>
-                    <span className="text-5xl font-black block mt-1 tracking-tight">
-                        {Math.round(session.score)} puntos
+                    <span className="text-5xl font-black block mt-1 tracking-tight drop-shadow-sm">
+                        {Math.round(session.score)} <span className="text-2xl font-bold opacity-80">pts</span>
                     </span>
-                    <span className="text-xl block mt-2 animate-bounce">
+                    <span className="text-2xl block mt-2 animate-bounce">
                         {getScoreStars(session.score)}
                     </span>
-                    <span className="text-xs font-bold block mt-3 bg-white/20 py-1.5 px-3 rounded-full inline-block">
+                    <span className="text-xs font-bold inline-flex items-center gap-1.5 mt-3 bg-white/20 backdrop-blur-sm py-1.5 px-4 rounded-full">
+                        <Clock size={13} />
                         Duración: {formatDuration(session.duration_seconds)}
                     </span>
+
+                    {/* Decorative blobs inside card */}
+                    <div className="absolute -top-10 -left-10 w-28 h-28 rounded-full bg-white/10" />
+                    <div className="absolute -bottom-10 -right-10 w-28 h-28 rounded-full bg-white/10" />
                 </div>
 
                 {/* Exercises Detail List */}
-                <div className="flex flex-col gap-3 my-2">
-                    <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider pl-1">
-                        Resumen de juegos:
-                    </h2>
+                <div className="flex flex-col gap-2.5 my-2 animate-fade-in-up-delay-2">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">
+                        Resumen de juegos
+                    </span>
                     
                     {session.session_exercises.map((se) => (
-                        <div key={se.id} className="p-4 rounded-2xl border border-slate-100 bg-slate-50 flex justify-between items-center gap-3">
+                        <div key={se.id} className="glass-card p-4 rounded-2xl border border-white/60 flex justify-between items-center gap-3">
                             <div className="flex flex-col gap-0.5">
-                                <span className="text-xs font-bold text-slate-400">
+                                <span className="text-[10px] font-bold text-brand-600 uppercase tracking-wider">
                                     {se.variant.exercise.category.name}
                                 </span>
-                                <span className="text-base font-black text-slate-700">
+                                <span className="text-base font-bold text-slate-800">
                                     {se.variant.exercise.title}
                                 </span>
                             </div>
-                            <span className={`font-black text-lg ${se.score >= 80 ? 'text-emerald-500' : 'text-sky-500'}`}>
+                            <span className={`font-black text-lg ${se.score >= 80 ? 'text-sage-600' : 'text-brand-600'}`}>
                                 {Math.round(se.score)} pts
                             </span>
                         </div>
@@ -117,12 +123,12 @@ export default function Result({ session, achievements }: { session: SessionData
 
                 {/* Unlocked Achievements */}
                 {achievements.length > 0 && (
-                    <div className="flex flex-col gap-3 my-4">
+                    <div className="flex flex-col gap-3 my-3 animate-fade-in-up-delay-3">
                         <div className="flex items-center gap-2 pl-1">
-                            <Award className="text-amber-500" size={18} />
-                            <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                            <Sparkles className="text-warm-500" size={18} />
+                            <span className="text-[10px] font-bold text-warm-600 uppercase tracking-widest">
                                 ¡Nuevas Medallas Conseguidas!
-                            </h2>
+                            </span>
                         </div>
                         {achievements.map((achievement) => (
                             <AchievementBadge
@@ -136,10 +142,10 @@ export default function Result({ session, achievements }: { session: SessionData
                     </div>
                 )}
 
-                {/* Bottom Back Button */}
-                <div className="mt-6">
+                {/* Bottom CTA */}
+                <div className="mt-6 animate-fade-in-up-delay-3">
                     <Link href={route('home')}>
-                        <LargeButton variant="success">
+                        <LargeButton variant="sage">
                             Volver al Inicio
                         </LargeButton>
                     </Link>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft, Mail, AlertCircle, CheckCircle } from 'lucide-react';
+import { ArrowLeft, Mail, AlertCircle, CheckCircle, ShieldAlert, Loader2, LifeBuoy } from 'lucide-react';
 
 export default function RecoverAccess({ status }: { status?: string }) {
     const { data, setData, post, processing, errors } = useForm({
@@ -13,43 +13,50 @@ export default function RecoverAccess({ status }: { status?: string }) {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800 selection:bg-sky-200">
+        <div className="min-h-screen bg-gradient-landing flex flex-col font-sans text-slate-800 relative overflow-hidden">
             <Head title="Recuperar PIN" />
 
-            <div className="flex-1 max-w-md w-full mx-auto bg-white shadow-xl shadow-slate-100 flex flex-col px-6 py-8 justify-between">
-                
-                {/* Back Button */}
-                <div className="flex items-center justify-between">
-                    <Link href={route('login')} className="p-2 hover:bg-slate-100 rounded-full text-slate-500">
-                        <ArrowLeft size={24} />
+            <div className="blob-1 -top-32 -right-32 opacity-40" />
+            <div className="blob-3 bottom-10 -left-20 opacity-30" />
+
+            <div className="flex-1 app-shell flex flex-col relative z-10">
+                {/* Header bar */}
+                <div className="glass-card px-4 py-3 flex items-center justify-between sticky top-0 z-20 border-b border-white/30">
+                    <Link href={route('login')} className="p-2 hover:bg-white/50 rounded-xl text-slate-500 transition-colors">
+                        <ArrowLeft size={22} />
                     </Link>
+                    <span className="text-xs font-bold text-warm-600 bg-warm-50 px-3 py-1 rounded-full flex items-center gap-1">
+                        <LifeBuoy size={12} />
+                        Ayuda de Acceso
+                    </span>
                 </div>
 
                 {/* Form Content */}
-                <form onSubmit={submit} className="flex-1 flex flex-col justify-center my-6 gap-6">
-                    <div className="text-center">
-                        <div className="w-16 h-16 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center mx-auto shadow-sm">
-                            <AlertCircle size={36} />
+                <form onSubmit={submit} className="flex-1 flex flex-col px-6 py-6 gap-5 justify-center">
+                    <div className="text-center animate-fade-in-up">
+                        <div className="w-16 h-16 rounded-2xl bg-gradient-warm mx-auto flex items-center justify-center shadow-glow-warm mb-3">
+                            <ShieldAlert size={28} className="text-white" />
                         </div>
-                        <h1 className="text-2xl font-bold text-slate-800 tracking-tight mt-4">
+                        <h1 className="text-2xl font-black text-slate-900 tracking-tight">
                             ¿Olvidaste tu PIN?
                         </h1>
-                        <p className="text-slate-500 mt-1.5 font-medium text-sm leading-relaxed">
-                            No te preocupes. Tu familiar o cuidador registrado puede crear un nuevo PIN para ti desde su portal.
+                        <p className="text-slate-500 mt-1.5 font-medium text-sm leading-relaxed max-w-[280px] mx-auto">
+                            No te preocupes. Tu familiar o cuidador registrado puede crear un nuevo PIN para ti.
                         </p>
                     </div>
 
                     {status && (
-                        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm flex items-start gap-3 shadow-inner">
-                            <CheckCircle size={20} className="text-emerald-500 shrink-0 mt-0.5" />
-                            <span>{status}</span>
+                        <div className="p-4 rounded-2xl bg-sage-50 border border-sage-200 text-sage-700 text-sm flex items-start gap-3 shadow-sm animate-bounce-in">
+                            <CheckCircle size={20} className="text-sage-500 shrink-0 mt-0.5" />
+                            <span className="font-semibold">{status}</span>
                         </div>
                     )}
 
                     {/* Email Input */}
-                    <div className="flex flex-col gap-1.5">
-                        <label htmlFor="email" className="text-sm font-bold text-slate-700">
-                            Escribe el correo electrónico de tu cuidador:
+                    <div className="flex flex-col gap-1.5 animate-fade-in-up-delay">
+                        <label htmlFor="email" className="text-sm font-bold text-slate-700 flex items-center gap-2">
+                            <Mail size={14} className="text-warm-500" />
+                            Correo electrónico de tu cuidador:
                         </label>
                         <div className="relative">
                             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -61,13 +68,13 @@ export default function RecoverAccess({ status }: { status?: string }) {
                                 name="email"
                                 value={data.email}
                                 onChange={(e) => setData('email', e.target.value)}
-                                className="w-full py-3.5 pl-10 pr-4 text-base border border-slate-200 rounded-xl focus:border-amber-500 focus:outline-none transition-colors"
+                                className="input-premium-icon focus:border-warm-400 focus:ring-warm-100"
                                 placeholder="cuidador@correo.com"
                                 required
                             />
                         </div>
                         {errors.email && (
-                            <span className="text-rose-500 text-xs font-bold mt-1">{errors.email}</span>
+                            <span className="text-coral-500 text-xs font-bold">{errors.email}</span>
                         )}
                     </div>
 
@@ -75,20 +82,29 @@ export default function RecoverAccess({ status }: { status?: string }) {
                     <button
                         type="submit"
                         disabled={processing}
-                        className="w-full py-4 px-6 mt-2 bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 text-white rounded-2xl text-base font-bold flex items-center justify-center gap-2 shadow-md shadow-amber-100 transition-all duration-200 active:scale-[0.98]"
+                        className="btn-primary py-4 text-base animate-fade-in-up-delay-2"
+                        style={{ background: 'linear-gradient(135deg, #ff9838 0%, #fe7b11 50%, #ef5f07 100%)' }}
                     >
-                        Pedir ayuda a mi cuidador
+                        {processing ? (
+                            <Loader2 size={20} className="animate-spin" />
+                        ) : (
+                            <LifeBuoy size={20} />
+                        )}
+                        {processing ? 'Enviando...' : 'Pedir ayuda a mi cuidador'}
                     </button>
                 </form>
 
                 {/* Footer Guide */}
-                <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                    <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
-                        ¿Cómo funciona?
-                    </h3>
-                    <p className="text-slate-600 text-xs leading-normal">
-                        Enviaremos una solicitud a tu cuidador. Él podrá ingresar a la aplicación y entregarte un PIN temporal o configurar uno nuevo directamente contigo.
-                    </p>
+                <div className="px-6 pb-6 animate-fade-in-up-delay-3">
+                    <div className="glass-card rounded-2xl p-4 border border-white/60">
+                        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1.5">
+                            <AlertCircle size={13} className="text-warm-500" />
+                            ¿Cómo funciona?
+                        </h3>
+                        <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                            Enviaremos una solicitud a tu cuidador. Él podrá ingresar a la aplicación y entregarte un PIN temporal o configurar uno nuevo directamente contigo.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>

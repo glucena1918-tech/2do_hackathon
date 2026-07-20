@@ -3,7 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import CaregiverLayout from '../../Layouts/CaregiverLayout';
 import ProgressCard from '../../Components/ProgressCard';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
-import { Calendar, Brain, Award, Zap, Clock, TrendingUp } from 'lucide-react';
+import { Calendar, Brain, Award, Zap, Clock, TrendingUp, ShieldCheck } from 'lucide-react';
 
 interface CaregiverData {
     id: number;
@@ -65,22 +65,22 @@ export default function Dashboard({
 
             <div className="flex flex-col gap-6 w-full">
                 {/* Welcome caregiver banner */}
-                <div>
-                    <h1 className="text-2xl font-bold text-slate-800">
-                        ¡Hola, {caregiver.name}!
+                <div className="animate-fade-in-up">
+                    <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+                        ¡Hola, <span className="text-indigo-600">{caregiver.name}</span>!
                     </h1>
-                    <p className="text-slate-500 text-sm mt-0.5 font-medium">
-                        Aquí puedes supervisar y dar seguimiento al entrenamiento cognitivo diario de tu familiar.
+                    <p className="text-slate-500 text-sm mt-0.5 font-medium leading-relaxed">
+                        Supervisa y da seguimiento al entrenamiento cognitivo diario de tu familiar.
                     </p>
                 </div>
 
                 {/* Stats Cards Row */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-fade-in-up-delay">
                     <ProgressCard
                         title="Racha de constancia"
                         value={`${streakInfo.streak} días`}
                         description="Días consecutivos que ha practicado."
-                        icon={<Zap size={20} className="fill-amber-300 text-amber-300" />}
+                        icon={<Zap size={20} className="fill-amber-300 text-amber-200" />}
                         color="amber"
                     />
 
@@ -89,18 +89,18 @@ export default function Dashboard({
                         value={`${streakInfo.total} completadas`}
                         description="Entrenamientos realizados en total."
                         icon={<Calendar size={20} />}
-                        color="sky"
+                        color="brand"
                     />
                 </div>
 
                 {/* Charts Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-1 animate-fade-in-up-delay-2">
                     {/* Trend Line Chart */}
-                    <div className="border border-slate-200/80 rounded-2xl p-5 bg-slate-50/50 shadow-inner flex flex-col gap-3">
-                        <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider pl-1 flex items-center gap-1.5">
+                    <div className="glass-card rounded-3xl p-5 border border-slate-200/60 shadow-sm flex flex-col gap-3">
+                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1 flex items-center gap-1.5">
                             <TrendingUp size={14} className="text-indigo-500" />
                             Tendencia de Puntos Semanal
-                        </h2>
+                        </span>
                         
                         <div className="w-full h-48 mt-1">
                             <ResponsiveContainer width="100%" height="100%">
@@ -108,7 +108,7 @@ export default function Dashboard({
                                     <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                                     <XAxis dataKey="label" stroke="#94a3b8" fontSize={11} fontWeight="bold" />
                                     <YAxis domain={[0, 100]} stroke="#94a3b8" fontSize={11} fontWeight="bold" />
-                                    <Tooltip />
+                                    <Tooltip contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0', fontSize: '12px' }} />
                                     <Line 
                                         type="monotone" 
                                         dataKey="score" 
@@ -123,11 +123,11 @@ export default function Dashboard({
                     </div>
 
                     {/* Category Strengths Bar Chart */}
-                    <div className="border border-slate-200/80 rounded-2xl p-5 bg-slate-50/50 shadow-inner flex flex-col gap-3">
-                        <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider pl-1 flex items-center gap-1.5">
-                            <Brain size={14} className="text-sky-500" />
+                    <div className="glass-card rounded-3xl p-5 border border-slate-200/60 shadow-sm flex flex-col gap-3">
+                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1 flex items-center gap-1.5">
+                            <Brain size={14} className="text-brand-500" />
                             Fortalezas por Área Cognitiva
-                        </h2>
+                        </span>
                         
                         <div className="w-full h-48 mt-1">
                             <ResponsiveContainer width="100%" height="100%">
@@ -135,10 +135,10 @@ export default function Dashboard({
                                     <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                                     <XAxis dataKey="category" stroke="#94a3b8" fontSize={11} fontWeight="bold" />
                                     <YAxis domain={[0, 100]} stroke="#94a3b8" fontSize={11} fontWeight="bold" />
-                                    <Tooltip />
+                                    <Tooltip contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0', fontSize: '12px' }} />
                                     <Bar 
                                         dataKey="valor" 
-                                        fill="#0ea5e9" 
+                                        fill="#2aa1fd" 
                                         radius={[6, 6, 0, 0]}
                                     />
                                 </BarChart>
@@ -148,18 +148,18 @@ export default function Dashboard({
                 </div>
 
                 {/* Recent Sessions Table */}
-                <div className="border border-slate-200/70 rounded-2xl overflow-hidden mt-2">
-                    <div className="bg-slate-50 border-b border-slate-200/70 px-5 py-4 flex justify-between items-center">
-                        <h2 className="text-sm font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-                            <Clock size={16} className="text-slate-500" />
+                <div className="glass-card rounded-3xl overflow-hidden border border-slate-200/60 shadow-sm mt-1 animate-fade-in-up-delay-3">
+                    <div className="bg-slate-50/80 border-b border-slate-200/60 px-5 py-4 flex justify-between items-center">
+                        <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                            <Clock size={15} className="text-indigo-500" />
                             Últimos entrenamientos del paciente
-                        </h2>
+                        </span>
                     </div>
 
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="border-b border-slate-200/50 text-[11px] font-bold text-slate-400 uppercase bg-slate-50/30">
+                                <tr className="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase bg-slate-50/40">
                                     <th className="px-5 py-3">Fecha y Hora</th>
                                     <th className="px-5 py-3">Puntuación</th>
                                     <th className="px-5 py-3">Duración</th>
@@ -175,23 +175,23 @@ export default function Dashboard({
                                     </tr>
                                 ) : (
                                     recentSessions.map((session) => (
-                                        <tr key={session.id} className="border-b border-slate-100 hover:bg-slate-50/40 text-sm">
-                                            <td className="px-5 py-3.5 font-semibold text-slate-600">
+                                        <tr key={session.id} className="border-b border-slate-100 hover:bg-slate-50/60 text-sm transition-colors">
+                                            <td className="px-5 py-3.5 font-semibold text-slate-700">
                                                 {formatDate(session.finished_at || session.started_at)}
                                             </td>
-                                            <td className="px-5 py-3.5 font-bold text-slate-800">
-                                                {Math.round(session.score)} puntos
+                                            <td className="px-5 py-3.5 font-extrabold text-slate-900">
+                                                {Math.round(session.score)} pts
                                             </td>
-                                            <td className="px-5 py-3.5 text-slate-500">
+                                            <td className="px-5 py-3.5 text-slate-500 text-xs font-medium">
                                                 {Math.floor(session.duration_seconds / 60)} min {session.duration_seconds % 60} seg
                                             </td>
                                             <td className="px-5 py-3.5">
-                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                                                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
                                                     session.completed 
-                                                        ? 'bg-emerald-50 text-emerald-700' 
-                                                        : 'bg-amber-50 text-amber-700'
+                                                        ? 'bg-sage-50 text-sage-700 border border-sage-200/60' 
+                                                        : 'bg-warm-50 text-warm-700 border border-warm-200/60'
                                                 }`}>
-                                                    <span className={`w-1.5 h-1.5 rounded-full ${session.completed ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
+                                                    <span className={`w-1.5 h-1.5 rounded-full ${session.completed ? 'bg-sage-500' : 'bg-warm-500'}`}></span>
                                                     {session.completed ? 'Completada' : 'Incompleta'}
                                                 </span>
                                             </td>

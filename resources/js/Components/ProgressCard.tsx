@@ -2,73 +2,49 @@ import React from 'react';
 
 interface ProgressCardProps {
     title: string;
-    value: string | number;
-    description: string;
-    icon: React.ReactNode;
-    color?: 'sky' | 'emerald' | 'indigo' | 'amber';
+    value: string;
+    description?: string;
+    icon?: React.ReactNode;
+    color?: 'brand' | 'sage' | 'warm' | 'amber' | 'sky' | 'indigo' | 'coral';
 }
 
-export default function ProgressCard({ 
-    title, 
-    value, 
-    description, 
-    icon, 
-    color = 'sky' 
-}: ProgressCardProps) {
-    const getColorClasses = () => {
-        switch (color) {
-            case 'sky':
-                return {
-                    bg: 'bg-sky-50/60 border-sky-100/60',
-                    iconBg: 'bg-sky-500 text-white shadow-sky-100',
-                    text: 'text-sky-600',
-                };
-            case 'emerald':
-                return {
-                    bg: 'bg-emerald-50/60 border-emerald-100/60',
-                    iconBg: 'bg-emerald-500 text-white shadow-emerald-100',
-                    text: 'text-emerald-600',
-                };
-            case 'indigo':
-                return {
-                    bg: 'bg-indigo-50/60 border-indigo-100/60',
-                    iconBg: 'bg-indigo-500 text-white shadow-indigo-100',
-                    text: 'text-indigo-600',
-                };
-            case 'amber':
-                return {
-                    bg: 'bg-amber-50/60 border-amber-100/60',
-                    iconBg: 'bg-amber-500 text-white shadow-amber-100',
-                    text: 'text-amber-600',
-                };
-            default:
-                return {
-                    bg: 'bg-sky-50/60 border-sky-100/60',
-                    iconBg: 'bg-sky-500 text-white shadow-sky-100',
-                    text: 'text-sky-600',
-                };
-        }
-    };
+const colorConfig: Record<string, { gradient: string; border: string; bg: string; shadow: string; text: string }> = {
+    brand:  { gradient: 'from-brand-50 to-brand-100/50',  border: 'border-brand-100',  bg: 'bg-gradient-brand',  shadow: 'shadow-brand-200/30',  text: 'text-brand-700' },
+    sage:   { gradient: 'from-sage-50 to-sage-100/50',    border: 'border-sage-100',    bg: 'bg-gradient-sage',   shadow: 'shadow-sage-200/30',   text: 'text-sage-700' },
+    warm:   { gradient: 'from-warm-50 to-warm-100/50',    border: 'border-warm-100',    bg: 'bg-gradient-warm',   shadow: 'shadow-warm-200/30',   text: 'text-warm-700' },
+    amber:  { gradient: 'from-amber-50 to-amber-100/50',  border: 'border-amber-100',   bg: 'bg-gradient-amber',  shadow: 'shadow-amber-200/30',  text: 'text-amber-700' },
+    sky:    { gradient: 'from-sky-50 to-sky-100/50',      border: 'border-sky-100',      bg: 'bg-gradient-brand',  shadow: 'shadow-sky-200/30',    text: 'text-sky-700' },
+    indigo: { gradient: 'from-indigo-50 to-indigo-100/50', border: 'border-indigo-100',  bg: 'bg-gradient-indigo', shadow: 'shadow-indigo-200/30', text: 'text-indigo-700' },
+    coral:  { gradient: 'from-coral-50 to-coral-100/50',  border: 'border-coral-100',    bg: 'bg-gradient-to-r from-coral-400 to-coral-500', shadow: 'shadow-coral-200/30', text: 'text-coral-700' },
+};
 
-    const classes = getColorClasses();
+export default function ProgressCard({ title, value, description, icon, color = 'brand' }: ProgressCardProps) {
+    const c = colorConfig[color] || colorConfig.brand;
 
     return (
-        <div className={`p-5 rounded-3xl border-2 flex items-start gap-4 transition-all duration-200 hover:shadow-md hover:translate-y-[-1px] ${classes.bg}`}>
-            <div className={`p-3.5 rounded-2xl shadow-md ${classes.iconBg} shrink-0`}>
-                {icon}
+        <div className={`stat-card bg-gradient-to-br ${c.gradient} border ${c.border} hover:${c.shadow}`}>
+            <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col gap-1 flex-1 min-w-0">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                        {title}
+                    </span>
+                    <span className={`text-2xl font-black tracking-tight ${c.text}`}>
+                        {value}
+                    </span>
+                    {description && (
+                        <p className="text-xs text-slate-500 font-medium mt-0.5 leading-relaxed">
+                            {description}
+                        </p>
+                    )}
+                </div>
+                {icon && (
+                    <div className={`w-11 h-11 rounded-2xl ${c.bg} flex items-center justify-center text-white shadow-sm flex-shrink-0`}>
+                        {icon}
+                    </div>
+                )}
             </div>
-            
-            <div className="flex-1 flex flex-col gap-1 min-w-0">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                    {title}
-                </span>
-                <span className="text-3xl font-black text-slate-800 tracking-tight leading-none">
-                    {value}
-                </span>
-                <p className="text-slate-600 text-xs font-medium leading-relaxed mt-1">
-                    {description}
-                </p>
-            </div>
+            {/* Decorative element */}
+            <div className="absolute -bottom-4 -right-4 w-16 h-16 rounded-full bg-white/20" />
         </div>
     );
 }
